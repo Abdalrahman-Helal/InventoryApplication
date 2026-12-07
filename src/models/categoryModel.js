@@ -14,7 +14,22 @@ const getCategoryById = async (id) => {
   return rows[0] || null;
 };
 
+const getProductsByCategoryId = async (categoryId) => {
+  const { rows } = await pool.query(
+    `
+    SELECT products.*
+    FROM products
+    INNER JOIN product_categories
+    ON products.id = product_categories.product_id
+    WHERE product_categories.category_id = $1
+    `,
+    [categoryId],
+  );
+  return rows;
+};
+
 module.exports = {
   getAllCategories,
   getCategoryById,
+  getProductsByCategoryId,
 };
