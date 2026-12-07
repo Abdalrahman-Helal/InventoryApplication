@@ -17,7 +17,7 @@ const getProductById = async (req, res) => {
     });
   }
 
-  res.render('/products/show', {
+  res.render('products/show', {
     title: product.name,
     product,
   });
