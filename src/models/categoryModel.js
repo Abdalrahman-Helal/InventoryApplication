@@ -55,10 +55,24 @@ const updateCategory = async (id, name) => {
   return rows[0] || null;
 };
 
+const deleteCategory = async (id) => {
+  const { rows } = await pool.query(
+    `
+    DELETE FROM categories
+    WHERE id = $1
+    RETURNING * 
+    `,
+    [id],
+  );
+
+  return rows[0] || null;
+};
+
 module.exports = {
   getAllCategories,
   getCategoryById,
   getProductsByCategoryId,
   createCategory,
   updateCategory,
+  deleteCategory,
 };

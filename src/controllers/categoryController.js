@@ -70,9 +70,29 @@ const updateCategory = async (req, res) => {
   });
 };
 
+const deleteCategory = async (req, res) => {
+  const { categoryId } = req.params;
+  const deletedCategory = await categoryModel.deleteCategory(categoryId);
+
+  if (!deletedCategory) {
+    return res.status(404).json({
+      status: 'fail',
+      message: 'Category Not Found',
+    });
+  }
+
+  res.status(200).json({
+    status: 'success',
+    data: {
+      category: deletedCategory,
+    },
+  });
+};
+
 module.exports = {
   getAllCategories,
   getCategoryById,
   createCategory,
   updateCategory,
+  deleteCategory,
 };
