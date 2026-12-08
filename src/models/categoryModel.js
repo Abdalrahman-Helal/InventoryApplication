@@ -41,9 +41,24 @@ const createCategory = async (category) => {
   return rows[0];
 };
 
+const updateCategory = async (id, name) => {
+  const { rows } = await pool.query(
+    `
+    UPDATE categories
+    SET name = $1
+    WHERE id = $2
+    RETURNING * 
+    `,
+    [name, id],
+  );
+
+  return rows[0] || null;
+};
+
 module.exports = {
   getAllCategories,
   getCategoryById,
   getProductsByCategoryId,
   createCategory,
+  updateCategory,
 };

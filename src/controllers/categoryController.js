@@ -48,8 +48,31 @@ const createCategory = async (req, res) => {
   });
 };
 
+const updateCategory = async (req, res) => {
+  const { categoryId } = req.params;
+  const updatedCategory = await categoryModel.updateCategory(
+    categoryId,
+    req.body.name,
+  );
+
+  if (!updatedCategory) {
+    return res.status(404).json({
+      status: 'fail',
+      message: 'Category Not Found',
+    });
+  }
+
+  res.status(200).json({
+    status: 'success',
+    data: {
+      category: updatedCategory,
+    },
+  });
+};
+
 module.exports = {
   getAllCategories,
   getCategoryById,
   createCategory,
+  updateCategory,
 };
