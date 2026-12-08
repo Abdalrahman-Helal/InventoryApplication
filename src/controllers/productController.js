@@ -74,9 +74,28 @@ const updateProduct = async (req, res) => {
   });
 };
 
+const deleteProduct = async (req, res) => {
+  const deletedProduct = await productModel.deleteProduct(req.params.productId);
+
+  if (!deletedProduct) {
+    return res.status(404).json({
+      status: 'fail',
+      message: 'Product not found',
+    });
+  }
+
+  res.status(200).json({
+    status: 'success',
+    data:{
+      product: deletedProduct,
+    }
+  });
+};
+
 module.exports = {
   getAllProducts,
   getProductById,
   createProduct,
   updateProduct,
+  deleteProduct,
 };

@@ -115,9 +115,23 @@ const updateProduct = async (id, product) => {
   }
 };
 
+const deleteProduct = async (id) => {
+  const { rows } = await pool.query(
+    `
+    DELETE FROM products
+    WHERE id = $1
+    RETURNING *
+    `,
+    [id],
+  );
+
+  return rows[0] || null;
+};
+
 module.exports = {
   getAllProducts,
   getProductById,
   createProduct,
   updateProduct,
+  deleteProduct,
 };
