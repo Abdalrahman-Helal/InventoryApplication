@@ -53,8 +53,30 @@ const createProduct = async (req, res) => {
   });
 };
 
+const updateProduct = async (req, res) => {
+  const updatedProduct = await productModel.updateProduct(
+    req.params.productId,
+    req.body,
+  );
+
+  if (!updatedProduct) {
+    return res.status(404).json({
+      status: 'fail',
+      message: 'Product not found',
+    });
+  }
+
+  res.status(200).json({
+    status: 'success',
+    data: {
+      product: updatedProduct,
+    },
+  });
+};
+
 module.exports = {
   getAllProducts,
   getProductById,
   createProduct,
+  updateProduct,
 };

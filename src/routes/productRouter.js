@@ -6,6 +6,6 @@ const productRouter = Router();
 productRouter.get('/', productController.getAllProducts);
 productRouter.post('/', productController.createProduct);
 productRouter.get('/:productId', productController.getProductById);
-
+productRouter.patch('/:productId', productController.updateProduct);
 
 module.exports = productRouter;

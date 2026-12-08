@@ -14,4 +14,11 @@ app.use('/', indexRouter);
 app.use('/products', productRouter);
 app.use('/categories', categoryRouter);
 
+app.use((err, req, res, next) => {
+  res.status(400).json({
+    status: 'fail',
+    message: err.message,
+  });
+});
+
 module.exports = app;

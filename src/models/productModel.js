@@ -71,8 +71,53 @@ const createProduct = async (product) => {
   }
 };
 
+const allowedFields = ['name', 'price', 'description', 'quantity', 'sku'];
+
+const updateProduct = async (id, product) => {
+  const client = await pool.connect();
+
+  try {
+    await client.query('BEGIN');
+
+    const fields = Object.entries(product).filter(([key]) =>
+      allowedFields.includes(key),
+    );
+
+    if (fields.length === 0) {
+      throw new Error('No valid product fields provided');
+    }
+
+    const setClause = fields
+      .map(([key], index) => `${key} = $${index + 1}`)
+      .join(', ');
+
+    const values = fields.map(([, value]) => value);
+    values.push(id);
+
+    const { rows } = await client.query(
+      `
+      UPDATE products
+      SET ${setClause}
+      WHERE id = $${values.length}
+      RETURNING *
+      `,
+      values,
+    );
+
+    await client.query('COMMIT');
+
+    return rows[0] || null;
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+};
+
 module.exports = {
   getAllProducts,
   getProductById,
   createProduct,
+  updateProduct,
 };
