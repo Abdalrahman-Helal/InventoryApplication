@@ -28,8 +28,22 @@ const getProductsByCategoryId = async (categoryId) => {
   return rows;
 };
 
+const createCategory = async (category) => {
+  const { rows } = await pool.query(
+    `
+    INSERT INTO categories (name)
+    VALUES ($1)
+    RETURNING * 
+    `,
+    [category.name],
+  );
+
+  return rows[0];
+};
+
 module.exports = {
   getAllCategories,
   getCategoryById,
   getProductsByCategoryId,
+  createCategory,
 };

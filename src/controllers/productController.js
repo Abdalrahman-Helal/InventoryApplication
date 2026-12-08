@@ -1,11 +1,13 @@
 const productModel = require('../models/productModel');
-const categoryModel = require('../models/categoryModel');
 
 const getAllProducts = async (req, res) => {
   const products = await productModel.getAllProducts();
-  res.render('products/index', {
-    title: 'All products',
-    products,
+  res.status(200).json({
+    status: 'success',
+    results: products.length,
+    data: {
+      products,
+    },
   });
 };
 
@@ -13,23 +15,17 @@ const getProductById = async (req, res) => {
   const product = await productModel.getProductById(req.params.productId);
 
   if (!product) {
-    return res.status(404).render('404', {
-      title: 'Product Not Found',
+    return res.status(404).json({
+      status: 'fail',
+      message: 'Product not found',
     });
   }
 
-  res.render('products/show', {
-    title: product.name,
-    product,
-  });
-};
-
-const getNewProduct = async (req, res) => {
-  const categories = await categoryModel.getAllCategories();
-
-  res.render('products/new', {
-    title: 'Create Product',
-    categories,
+  res.status(200).json({
+    status: 'success',
+    data: {
+      product,
+    },
   });
 };
 
@@ -49,12 +45,16 @@ const createProduct = async (req, res) => {
 
   const newProduct = await productModel.createProduct(product);
 
-  res.redirect(`/products/${newProduct.id}`);
+  res.status(201).json({
+    status: 'success',
+    data: {
+      product: newProduct,
+    },
+  });
 };
 
 module.exports = {
   getAllProducts,
   getProductById,
-  getNewProduct,
   createProduct,
 };
